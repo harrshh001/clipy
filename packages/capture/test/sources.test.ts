@@ -136,6 +136,11 @@ describe("parseSourceId", () => {
   it("rejects anything else", () => {
     expect(() => parseSourceId("screen-1")).toThrow(/unknown capture source/);
   });
+
+  it("rejects source identifiers too large to represent safely", () => {
+    expect(() => parseSourceId("display:9007199254740992")).toThrow(/unknown capture source/);
+    expect(() => parseSourceId("window:0x20000000000001")).toThrow(/unknown capture source/);
+  });
 });
 
 /** A fake runner answering by command name. */
